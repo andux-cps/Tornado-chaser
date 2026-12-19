@@ -6,7 +6,7 @@
   <title>Storm Chaser 3D - Simulasi Pengejar Badai</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-    body { overflow: hidden; background: #0b0f17; font-family: 'Segoe UI', Roboto, sans-serif; color: #fff; }
+    body { overflow: hidden; background: #475569; font-family: 'Segoe UI', Roboto, sans-serif; color: #fff; }
     #canvas-container { position: fixed; inset: 0; z-index: 1; }
 
     /* Overlay Kaca Kokpit */
@@ -16,16 +16,16 @@
     }
     .cockpit-frame {
       position: absolute; inset: 0;
-      border: 28px solid #181c24;
-      box-shadow: inset 0 0 60px rgba(0,0,0,0.85);
+      border: 26px solid #181c24;
+      box-shadow: inset 0 0 50px rgba(0,0,0,0.75);
     }
     .cockpit-pillar-left, .cockpit-pillar-right {
-      position: absolute; top: 0; bottom: 0; width: 42px; background: #141820;
+      position: absolute; top: 0; bottom: 0; width: 38px; background: #141820;
     }
     .cockpit-pillar-left { left: 18%; transform: skewX(-6deg); }
     .cockpit-pillar-right { right: 18%; transform: skewX(6deg); }
     .cockpit-dash {
-      position: absolute; bottom: 0; left: 0; right: 0; height: 15%;
+      position: absolute; bottom: 0; left: 0; right: 0; height: 14%;
       background: linear-gradient(180deg, #222834 0%, #10131a 100%);
       border-top: 4px solid #384152;
     }
@@ -53,7 +53,7 @@
         linear-gradient(160deg, transparent 49.6%, rgba(255,255,255,0.55) 50%, transparent 50.4%);
     }
     #wiper-blade {
-      position: absolute; bottom: 14%; left: 50%; width: 8px; height: 55%;
+      position: absolute; bottom: 13%; left: 50%; width: 8px; height: 55%;
       background: #0d1015; transform-origin: bottom center;
       transform: translateX(-50%) rotate(-55deg);
       border-radius: 4px;
@@ -67,7 +67,7 @@
     }
     .panel {
       background: rgba(15, 20, 30, 0.82); backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.14); border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 10px;
       padding: 10px 14px; pointer-events: auto;
     }
     .stat-row { display: flex; gap: 14px; align-items: center; font-size: 13px; }
@@ -82,13 +82,11 @@
 
     /* Radar Mini */
     #radar {
-      width: 110px; height: 110px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(16,45,32,0.9) 0%, rgba(8,22,16,0.95) 100%);
+      width: 105px; height: 105px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(16,45,32,0.92) 0%, rgba(8,22,16,0.96) 100%);
       border: 2px solid #22c55e; position: relative; overflow: hidden;
     }
-    #radar::before, #radar::after {
-      content: ''; position: absolute; background: rgba(34, 197, 94, 0.25);
-    }
+    #radar::before, #radar::after { content: ''; position: absolute; background: rgba(34, 197, 94, 0.25); }
     #radar::before { top: 50%; left: 0; right: 0; height: 1px; }
     #radar::after { left: 50%; top: 0; bottom: 0; width: 1px; }
     #radar-player {
@@ -103,15 +101,14 @@
 
     /* Kontrol Pengaturan */
     #settings-bar {
-      position: fixed; top: 130px; left: 12px; z-index: 10;
+      position: fixed; top: 126px; left: 12px; z-index: 10;
       display: flex; flex-direction: column; gap: 6px; max-width: 240px;
     }
     select, button {
-      background: #1e2636; color: #f8fafc; border: 1px solid #3b475e;
+      background: #1e2636; color: #f8fafc; border: 1px solid #475569;
       border-radius: 7px; padding: 6px 10px; font-size: 12px; cursor: pointer;
     }
     button:hover { background: #2c384f; }
-    button.active { background: #2563eb; border-color: #60a5fa; }
     button.danger { background: #b91c1c; border-color: #f87171; font-weight: bold; }
     button.danger.deployed { background: #15803d; border-color: #4ade80; }
 
@@ -122,28 +119,26 @@
     }
     .control-group { display: flex; gap: 8px; pointer-events: auto; flex-wrap: wrap; }
     .drive-btn {
-      width: 62px; height: 62px; font-size: 18px; font-weight: bold;
-      border-radius: 14px; background: rgba(30, 38, 54, 0.85);
+      width: 60px; height: 60px; font-size: 18px; font-weight: bold;
+      border-radius: 14px; background: rgba(30, 38, 54, 0.88);
       display: flex; align-items: center; justify-content: center;
     }
     .drive-btn:active { background: #3b82f6; transform: scale(0.95); }
     .action-btn { padding: 10px 12px; font-weight: 600; }
 
-    /* Radio Log */
     #radio-msg {
-      position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%);
-      z-index: 10; background: rgba(0,0,0,0.75); border-left: 3px solid #f59e0b;
+      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%);
+      z-index: 10; background: rgba(0,0,0,0.78); border-left: 3px solid #f59e0b;
       padding: 6px 14px; border-radius: 6px; font-size: 12px; color: #fde68a;
-      pointer-events: none; transition: opacity 0.3s;
+      pointer-events: none;
     }
 
-    /* Layar Game Over */
     #game-over {
       position: fixed; inset: 0; z-index: 50; background: rgba(10, 12, 18, 0.88);
       display: none; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 20px;
     }
-    #game-over h1 { color: #ef4444; font-size: 32px; margin-bottom: 10px; }
+    #game-over h1 { color: #ef4444; font-size: 30px; margin-bottom: 10px; }
     #game-over p { margin-bottom: 20px; color: #cbd5e1; }
   </style>
 </head>
@@ -151,7 +146,6 @@
 
 <div id="canvas-container"></div>
 
-<!-- Overlay Kokpit -->
 <div id="cockpit-overlay">
   <div class="mud-layer" id="mud-layer"></div>
   <div class="fog-layer" id="fog-layer"></div>
@@ -164,12 +158,11 @@
   <div class="cockpit-dash"></div>
 </div>
 
-<!-- HUD Atas -->
 <div id="hud-top">
   <div class="panel">
     <div class="stat-row">
       <div>
-        <span class="badge" id="ef-badge">EF3 (245 km/j)</span>
+        <span class="badge" id="ef-badge">EF3 (255 km/j)</span>
         <div style="margin-top:4px; font-size:12px;">Jarak Tornado: <b id="dist-text">0 m</b> | Skor Data: <b id="score-text">0</b></div>
       </div>
       <div>
@@ -187,9 +180,8 @@
   </div>
 </div>
 
-<!-- Pengaturan Kendaraan & Cuaca -->
 <div id="settings-bar" class="panel">
-  <label style="font-size:11px; color:#94a3b8;">Kendaraan Pengejar Badai:</label>
+  <label style="font-size:11px; color:#cbd5e1;">Kendaraan Pengejar Badai:</label>
   <select id="car-select">
     <option value="tiv2">TIV 2 (Baja Berat - Paku Ekstra Kuat)</option>
     <option value="dom3">Dominator 3 (Aerodinamis & Cepat)</option>
@@ -197,7 +189,7 @@
     <option value="scout">Interceptor Scout (Lincah)</option>
   </select>
 
-  <label style="font-size:11px; color:#94a3b8;">Skala Tornado:</label>
+  <label style="font-size:11px; color:#cbd5e1;">Skala Tornado:</label>
   <select id="ef-select">
     <option value="0">EF0 - Angin Kencang (120 km/j)</option>
     <option value="1">EF1 - Sedang (165 km/j)</option>
@@ -208,7 +200,7 @@
     <option value="-1">Tornado Selesai (Mereda)</option>
   </select>
 
-  <label style="font-size:11px; color:#94a3b8;">Waktu & Kaca Kokpit:</label>
+  <label style="font-size:11px; color:#cbd5e1;">Waktu & Kaca Kokpit:</label>
   <div style="display:flex; gap:4px;">
     <select id="time-select" style="flex:1;">
       <option value="day">Siang Badai</option>
@@ -222,9 +214,8 @@
   </div>
 </div>
 
-<div id="radio-msg">[RADIO TIM]: Tornado terdeteksi di sektor depan! Siapkan paku baja sebelum mendekat.</div>
+<div id="radio-msg">[RADIO TIM]: Tornado terlihat jelas di depan! Tekan W untuk maju dan Spasi untuk tancapkan paku.</div>
 
-<!-- Kontrol Bawah -->
 <div id="controls-bottom">
   <div class="control-group">
     <button class="drive-btn" id="btn-left">◀</button>
@@ -245,43 +236,31 @@
   </div>
 </div>
 
-<!-- Layar Hancur -->
 <div id="game-over">
   <h1>KENDARAAN HANCUR TERHISAP TORNADO!</h1>
-  <p id="over-reason">Cengkeraman paku baja terlepas dan mobil terangkat ke pusaran angin.</p>
+  <p>Cengkeraman paku baja terlepas dan mobil terangkat ke pusaran angin.</p>
   <button onclick="resetGame()" style="padding:12px 24px; font-size:16px; background:#2563eb;">🔄 Perbaiki & Main Lagi</button>
 </div>
 
 <script src="https://cloudflare.com"></script>
 <script>
-  // --- INISIALISASI AUDIO SINTETIS (WEB AUDIO API) ---
-  let audioCtx = null;
-  let soundEnabled = true;
-  let windGain = null;
-
+  let audioCtx = null, soundEnabled = true, windGain = null;
   function initAudio() {
     if (audioCtx) return;
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    // Suara gemuruh angin tornado (Noise)
     const bufferSize = audioCtx.sampleRate * 2;
     const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
     const output = noiseBuffer.getChannelData(0);
     for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
-
     const whiteNoise = audioCtx.createBufferSource();
     whiteNoise.buffer = noiseBuffer;
     whiteNoise.loop = true;
-
     const filter = audioCtx.createBiquadFilter();
     filter.type = 'lowpass';
     filter.frequency.value = 180;
-
     windGain = audioCtx.createGain();
     windGain.gain.value = 0.05;
-
-    whiteNoise.connect(filter);
-    filter.connect(windGain);
-    windGain.connect(audioCtx.destination);
+    whiteNoise.connect(filter); filter.connect(windGain); windGain.connect(audioCtx.destination);
     whiteNoise.start();
   }
 
@@ -294,172 +273,184 @@
     osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
     gain.gain.setValueAtTime(vol, audioCtx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start();
-    osc.stop(audioCtx.currentTime + duration);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + duration);
   }
 
-  // --- INISIALISASI SCENE 3D THREE.JS ---
+  // --- SCENE & PENCAHAYAAN TERANG ---
   const container = document.getElementById('canvas-container');
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x334155);
-  scene.fog = new THREE.FogExp2(0x334155, 0.0045);
+  scene.background = new THREE.Color(0x64748b);
+  scene.fog = new THREE.FogExp2(0x64748b, 0.0028);
 
   const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = true;
   container.appendChild(renderer.domElement);
 
-  // Pencahayaan
-  const ambientLight = new THREE.AmbientLight(0x94a3b8, 0.85);
-  scene.add(ambientLight);
-  const dirLight = new THREE.DirectionalLight(0xe2e8f0, 1.1);
-  dirLight.position.set(50, 120, 40);
+  const hemiLight = new THREE.HemisphereLight(0xf8fafc, 0x3f6212, 1.35);
+  scene.add(hemiLight);
+  const dirLight = new THREE.DirectionalLight(0xffffff, 1.4);
+  dirLight.position.set(60, 140, 50);
   scene.add(dirLight);
 
-  // Tanah Open World & Jalan Raya Silang
-  const groundGeo = new THREE.PlaneGeometry(1200, 1200);
-  const groundMat = new THREE.MeshStandardMaterial({ color: 0x2d3a28, roughness: 0.9 });
-  const ground = new THREE.Mesh(groundGeo, groundMat);
+  // Tanah & Jalan Raya dengan Marka Kuning
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(1400, 1400),
+    new THREE.MeshLambertMaterial({ color: 0x4d7c0f })
+  );
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
 
-  const roadMat = new THREE.MeshStandardMaterial({ color: 0x1e2229, roughness: 0.8 });
-  const road1 = new THREE.Mesh(new THREE.PlaneGeometry(18, 1200), roadMat);
-  road1.rotation.x = -Math.PI / 2; road1.position.y = 0.03;
+  const roadMat = new THREE.MeshLambertMaterial({ color: 0x334155 });
+  const road1 = new THREE.Mesh(new THREE.PlaneGeometry(20, 1400), roadMat);
+  road1.rotation.x = -Math.PI / 2; road1.position.y = 0.04;
   scene.add(road1);
 
-  const road2 = new THREE.Mesh(new THREE.PlaneGeometry(1200, 18), roadMat);
-  road2.rotation.x = -Math.PI / 2; road2.position.y = 0.03;
+  const road2 = new THREE.Mesh(new THREE.PlaneGeometry(1400, 20), roadMat);
+  road2.rotation.x = -Math.PI / 2; road2.position.y = 0.04;
   scene.add(road2);
 
-  // Rintangan Darurat di Jalan (Pohon tumbang & tiang)
-  for (let i = 0; i < 45; i++) {
-    const isFallen = i % 5 === 0;
-    const tree = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.4, 0.6, isFallen ? 8 : 7, 7),
-      new THREE.MeshStandardMaterial({ color: 0x4a3525 })
+  // Garis Marka Jalan Putus-Putus
+  const stripeMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+  for (let z = -600; z <= 600; z += 18) {
+    const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.45, 8), stripeMat);
+    dash.rotation.x = -Math.PI / 2;
+    dash.position.set(0, 0.06, z);
+    scene.add(dash);
+  }
+
+  // Pohon & Tiang Rintangan
+  for (let i = 0; i < 60; i++) {
+    const isFallen = i % 6 === 0;
+    const rx = (Math.random() - 0.5) * 700;
+    const rz = (Math.random() - 0.5) * 700;
+    if (Math.abs(rx) < 14 && !isFallen) continue;
+
+    const trunk = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.45, 0.65, isFallen ? 8 : 7, 7),
+      new THREE.MeshLambertMaterial({ color: 0x78350f })
     );
-    const rx = (Math.random() - 0.5) * 600;
-    const rz = (Math.random() - 0.5) * 600;
-    if (Math.abs(rx) < 12 && !isFallen) continue;
-    tree.position.set(rx, isFallen ? 0.5 : 3.5, rz);
-    if (isFallen) tree.rotation.z = Math.PI / 2;
-    scene.add(tree);
+    trunk.position.set(rx, isFallen ? 0.5 : 3.5, rz);
+    if (isFallen) trunk.rotation.z = Math.PI / 2;
+    scene.add(trunk);
+
+    if (!isFallen) {
+      const leaves = new THREE.Mesh(
+        new THREE.ConeGeometry(3.2, 7, 7),
+        new THREE.MeshLambertMaterial({ color: 0x15803d })
+      );
+      leaves.position.set(rx, 8.5, rz);
+      scene.add(leaves);
+    }
   }
 
   // --- KENDARAAN PENGEJAR BADAI ---
   const carGroup = new THREE.Group();
   scene.add(carGroup);
 
-  const bodyMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.7, roughness: 0.35 });
-  const armorChassis = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.35, 5.4), bodyMat);
+  const bodyMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.4, roughness: 0.4 });
+  const armorChassis = new THREE.Mesh(new THREE.BoxGeometry(2.9, 1.4, 5.6), bodyMat);
   armorChassis.position.y = 1.05;
   carGroup.add(armorChassis);
 
-  // Pelat miring aerodinamis (TIV)
+  const cabinTop = new THREE.Mesh(
+    new THREE.BoxGeometry(2.3, 0.75, 2.8),
+    new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3 })
+  );
+  cabinTop.position.set(0, 1.95, 0.2);
+  carGroup.add(cabinTop);
+
   const noseArmor = new THREE.Mesh(new THREE.ConeGeometry(2.1, 2.2, 4), bodyMat);
   noseArmor.rotation.x = Math.PI / 2;
   noseArmor.rotation.y = Math.PI / 4;
-  noseArmor.position.set(0, 1.0, 3.2);
+  noseArmor.position.set(0, 1.0, 3.3);
   carGroup.add(noseArmor);
 
+  // Roda Mobil
+  const wheelMat = new THREE.MeshLambertMaterial({ color: 0x0f172a });
+  [[-1.45, 1.8], [1.45, 1.8], [-1.45, -1.8], [1.45, -1.8]].forEach(([wx, wz]) => {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.5, 12), wheelMat);
+    w.rotation.z = Math.PI / 2;
+    w.position.set(wx, 0.65, wz);
+    carGroup.add(w);
+  });
+
   // Lampu Sorot Depan
-  const spotLight = new THREE.SpotLight(0xfffbeb, 0, 90, Math.PI / 5, 0.4);
-  spotLight.position.set(0, 1.6, 2.8);
-  spotLight.target.position.set(0, 0, 25);
+  const spotLight = new THREE.SpotLight(0xfffbeb, 0, 110, Math.PI / 4, 0.4);
+  spotLight.position.set(0, 1.8, 3.0);
+  spotLight.target.position.set(0, 0, 28);
   carGroup.add(spotLight);
   carGroup.add(spotLight.target);
 
-  // 4 Roda & Paku Baja Hidrolik
+  // Paku Baja Hidrolik
   const spikes = [];
-  const spikeMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, metalness: 0.8 });
-  const spikeOffsets = [[-1.45, 1.8], [1.45, 1.8], [-1.45, -1.8], [1.45, -1.8]];
+  const spikeMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+  const spikeOffsets = [[-1.55, 1.8], [1.55, 1.8], [-1.55, -1.8], [1.55, -1.8]];
   spikeOffsets.forEach(([sx, sz]) => {
-    const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.04, 1.6, 8), spikeMat);
-    sp.position.set(sx, 1.1, sz);
+    const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.04, 1.7, 8), spikeMat);
+    sp.position.set(sx, 1.15, sz);
     carGroup.add(sp);
     spikes.push(sp);
   });
 
-  // Bekas Lubang Paku di Aspal/Tanah
-  const holes = [];
   function createSpikeHoles(x, z, yaw) {
     spikeOffsets.forEach(([sx, sz]) => {
       const wx = x + sx * Math.cos(yaw) + sz * Math.sin(yaw);
       const wz = z - sx * Math.sin(yaw) + sz * Math.cos(yaw);
       const hole = new THREE.Mesh(
-        new THREE.CircleGeometry(0.32, 10),
+        new THREE.CircleGeometry(0.36, 10),
         new THREE.MeshBasicMaterial({ color: 0x090b0e })
       );
       hole.rotation.x = -Math.PI / 2;
-      hole.position.set(wx, 0.05, wz);
+      hole.position.set(wx, 0.07, wz);
       scene.add(hole);
-      holes.push(hole);
     });
   }
 
   // --- OBJEK TORNADO 3D ---
   const tornadoGroup = new THREE.Group();
-  tornadoGroup.position.set(0, 0, 130);
+  tornadoGroup.position.set(0, 0, 95);
   scene.add(tornadoGroup);
 
-  const funnelLayers = [];
-  const funnelMat = new THREE.MeshStandardMaterial({
-    color: 0x4b5563, transparent: true, opacity: 0.72, roughness: 0.9, side: THREE.DoubleSide
+  const funnelMat = new THREE.MeshLambertMaterial({
+    color: 0x334155, transparent: true, opacity: 0.78, side: THREE.DoubleSide
   });
   for (let i = 0; i < 16; i++) {
-    const rBottom = 2.5 + i * 1.4;
-    const rTop = 3.5 + i * 1.7;
+    const rBottom = 2.8 + i * 1.4;
+    const rTop = 3.8 + i * 1.7;
     const cyl = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBottom, 5.5, 16, 1, true), funnelMat);
     cyl.position.y = i * 4.8 + 2.5;
     tornadoGroup.add(cyl);
-    funnelLayers.push(cyl);
   }
 
-  // Puing beterbangan di sekitar tornado
   const debrisGroup = new THREE.Group();
   tornadoGroup.add(debrisGroup);
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 65; i++) {
     const d = new THREE.Mesh(
-      new THREE.BoxGeometry(0.9, 0.15, 0.6),
-      new THREE.MeshStandardMaterial({ color: i % 2 === 0 ? 0x78350f : 0x94a3b8 })
+      new THREE.BoxGeometry(1.1, 0.2, 0.7),
+      new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xb45309 : 0xe2e8f0 })
     );
     const angle = Math.random() * Math.PI * 2;
-    const dist = 5 + Math.random() * 22;
+    const dist = 5 + Math.random() * 24;
     d.position.set(Math.cos(angle) * dist, 1 + Math.random() * 35, Math.sin(angle) * dist);
     debrisGroup.add(d);
   }
 
-  // --- STATUS & VARIABEL GAME ---
+  // --- LOGIKA GAME ---
   const carStats = {
-    tiv2: { speed: 0.65, gripResist: 0.35, maxHp: 140, color: 0x475569 },
-    dom3: { speed: 0.95, gripResist: 0.55, maxHp: 110, color: 0xb91c1c },
-    tiv1: { speed: 0.58, gripResist: 0.45, maxHp: 125, color: 0x334155 },
-    scout: { speed: 1.15, gripResist: 0.85, maxHp: 80, color: 0xd97706 }
+    tiv2: { speed: 0.75, gripResist: 0.35, maxHp: 140, color: 0x94a3b8 },
+    dom3: { speed: 1.05, gripResist: 0.55, maxHp: 110, color: 0xef4444 },
+    tiv1: { speed: 0.65, gripResist: 0.45, maxHp: 125, color: 0x64748b },
+    scout: { speed: 1.25, gripResist: 0.85, maxHp: 80, color: 0xf59e0b }
   };
 
   let state = {
-    carType: 'tiv2',
-    speed: 0,
-    yaw: 0,
-    deployed: false,
-    grip: 100,
-    hp: 100,
-    maxHp: 140,
-    score: 0,
-    ef: 3,
-    camMode: 'third', // 'third' | 'cockpit'
-    lookYaw: 0,
-    flying: false,
-    flyVelY: 0,
-    destroyed: false,
-    mudOpacity: 0,
-    fogOpacity: 0,
-    tornadoAngle: 0.4,
-    alarmTimer: 0
+    carType: 'tiv2', speed: 0, yaw: 0, deployed: false,
+    grip: 100, hp: 140, maxHp: 140, score: 0, ef: 3,
+    camMode: 'third', lookYaw: 0, flying: false, flyVelY: 0,
+    destroyed: false, mudOpacity: 0, fogOpacity: 0,
+    tornadoAngle: 0.4, alarmTimer: 0
   };
 
   const keys = {};
@@ -467,26 +458,22 @@
     keys[e.code] = true;
     if (e.code === 'KeyQ') state.lookYaw = Math.min(state.lookYaw + 0.45, 1.1);
     if (e.code === 'KeyE') state.lookYaw = Math.max(state.lookYaw - 0.45, -1.1);
-    if (e.code === 'Space') toggleDeploy();
+    if (e.code === 'Space') { e.preventDefault(); toggleDeploy(); }
   });
   window.addEventListener('keyup', e => {
     keys[e.code] = false;
     if (e.code === 'KeyQ' || e.code === 'KeyE') state.lookYaw = 0;
   });
 
-  // Kontrol Sentuh / Klik Layar
   function bindHold(id, code) {
     const el = document.getElementById(id);
     el.addEventListener('pointerdown', () => { initAudio(); keys[code] = true; });
     el.addEventListener('pointerup', () => keys[code] = false);
     el.addEventListener('pointerleave', () => keys[code] = false);
   }
-  bindHold('btn-up', 'KeyW');
-  bindHold('btn-down', 'KeyS');
-  bindHold('btn-left', 'KeyA');
-  bindHold('btn-right', 'KeyD');
+  bindHold('btn-up', 'KeyW'); bindHold('btn-down', 'KeyS');
+  bindHold('btn-left', 'KeyA'); bindHold('btn-right', 'KeyD');
 
-  // Tombol Aksi
   function toggleDeploy() {
     if (state.destroyed || state.flying) return;
     initAudio();
@@ -511,4 +498,242 @@
   document.getElementById('btn-cam').onclick = () => {
     state.camMode = state.camMode === 'third' ? 'cockpit' : 'third';
     document.getElementById('btn-cam').textContent = state.camMode === 'third' ? '🎥 Kamera: Luar' : '🎥 Kamera: Kokpit';
-    document.getElementById('cockpit-overlay').style.display = state.camMode === 'cockpit' ? 'blo
+    document.getElementById('cockpit-overlay').style.display = state.camMode === 'cockpit' ? 'block' : 'none';
+    carGroup.visible = state.camMode === 'third';
+  };
+
+  document.getElementById('btn-probe').onclick = () => {
+    initAudio();
+    const dist = carGroup.position.distanceTo(tornadoGroup.position);
+    if (dist < 70 && state.ef >= 0) {
+      const pts = Math.round((75 - dist) * (state.ef + 1) * 5);
+      state.score += pts;
+      playTone(880, 'sine', 0.25, 0.2);
+      setRadio(`Sensor cuaca berhasil merekam inti badai! (+${pts} poin data)`);
+    } else {
+      playTone(220, 'square', 0.2, 0.15);
+      setRadio('Terlalu jauh dari tornado untuk meluncurkan sensor!');
+    }
+  };
+
+  document.getElementById('btn-wiper').onclick = () => {
+    initAudio();
+    state.mudOpacity = 0; state.fogOpacity = 0;
+    document.getElementById('mud-layer').style.opacity = 0;
+    document.getElementById('fog-layer').style.opacity = 0;
+    const wiper = document.getElementById('wiper-blade');
+    wiper.style.transition = 'transform 0.35s ease-in-out';
+    wiper.style.transform = 'translateX(-50%) rotate(55deg)';
+    playTone(520, 'sine', 0.15, 0.1);
+    setTimeout(() => { wiper.style.transform = 'translateX(-50%) rotate(-55deg)'; }, 360);
+  };
+
+  document.getElementById('btn-sound').onclick = () => {
+    soundEnabled = !soundEnabled;
+    document.getElementById('btn-sound').textContent = soundEnabled ? '🔊 Suara: ON' : '🔇 Suara: OFF';
+    if (windGain) windGain.gain.value = soundEnabled ? 0.12 : 0;
+  };
+
+  document.getElementById('car-select').onchange = e => {
+    state.carType = e.target.value;
+    const st = carStats[state.carType];
+    bodyMat.color.setHex(st.color);
+    state.maxHp = st.maxHp; state.hp = st.maxHp;
+  };
+
+  document.getElementById('ef-select').onchange = e => {
+    state.ef = parseInt(e.target.value);
+    const labels = {
+      '-1': 'MEREDA (Tornado Selesai)',
+      '0': 'EF0 (120 km/j)', '1': 'EF1 (165 km/j)', '2': 'EF2 (210 km/j)',
+      '3': 'EF3 (255 km/j)', '4': 'EF4 (310 km/j)', '5': 'EF5 (380 km/j)'
+    };
+    document.getElementById('ef-badge').textContent = labels[state.ef];
+    tornadoGroup.visible = state.ef >= 0;
+    if (state.ef >= 0) {
+      const scale = 0.65 + state.ef * 0.22;
+      tornadoGroup.scale.set(scale, 1 + state.ef * 0.1, scale);
+    }
+  };
+
+  document.getElementById('time-select').onchange = e => {
+    const val = e.target.value;
+    if (val === 'day') {
+      scene.background.setHex(0x64748b); scene.fog.color.setHex(0x64748b);
+      hemiLight.intensity = 1.35; dirLight.intensity = 1.4; spotLight.intensity = 0;
+    } else if (val === 'dusk') {
+      scene.background.setHex(0x7c2d12); scene.fog.color.setHex(0x7c2d12);
+      hemiLight.intensity = 0.85; dirLight.intensity = 0.9; spotLight.intensity = 1.5;
+    } else {
+      scene.background.setHex(0x0f172a); scene.fog.color.setHex(0x0f172a);
+      hemiLight.intensity = 0.35; dirLight.intensity = 0.3; spotLight.intensity = 3.5;
+    }
+  };
+
+  document.getElementById('glass-select').onchange = e => {
+    document.getElementById('cage-bars').style.display = e.target.value === 'cage' ? 'block' : 'none';
+  };
+
+  function setRadio(text) { document.getElementById('radio-msg').textContent = `[RADIO TIM]: ${text}`; }
+
+  function resetGame() {
+    state.speed = 0; state.yaw = 0; state.deployed = false;
+    state.grip = 100; state.hp = state.maxHp; state.flying = false;
+    state.flyVelY = 0; state.destroyed = false; state.mudOpacity = 0;
+    carGroup.position.set(0, 0, 0); carGroup.rotation.set(0, 0, 0);
+    tornadoGroup.position.set(0, 0, 95);
+    document.getElementById('btn-deploy').textContent = '⚓ TANCAP PAKU (DESTROY)';
+    document.getElementById('btn-deploy').classList.remove('deployed');
+    document.getElementById('crack-layer').style.opacity = 0;
+    document.getElementById('mud-layer').style.opacity = 0;
+    document.getElementById('game-over').style.display = 'none';
+  }
+
+  let lastTime = performance.now();
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    const spec = carStats[state.carType];
+    const targetY = state.deployed ? -0.42 : 0;
+    armorChassis.position.y += (1.05 + targetY - armorChassis.position.y) * 0.15;
+    cabinTop.position.y += (1.95 + targetY - cabinTop.position.y) * 0.15;
+    spikes.forEach(sp => {
+      const spTarget = state.deployed ? 0.35 : 1.15;
+      sp.position.y += (spTarget - sp.position.y) * 0.2;
+    });
+
+    if (!state.destroyed && !state.flying && !state.deployed) {
+      if (keys['KeyW'] || keys['ArrowUp']) state.speed += spec.speed * 1.4 * dt * 60 * 0.03;
+      if (keys['KeyS'] || keys['ArrowDown']) state.speed -= spec.speed * 1.1 * dt * 60 * 0.03;
+      state.speed *= 0.94;
+      if (Math.abs(state.speed) > 0.02) {
+        const dir = state.speed >= 0 ? 1 : -1;
+        if (keys['KeyA'] || keys['ArrowLeft']) state.yaw += 0.035 * dir;
+        if (keys['KeyD'] || keys['ArrowRight']) state.yaw -= 0.035 * dir;
+      }
+      carGroup.position.x += Math.sin(state.yaw) * state.speed;
+      carGroup.position.z += Math.cos(state.yaw) * state.speed;
+      carGroup.rotation.y = state.yaw;
+    }
+
+    if (state.ef >= 0) {
+      tornadoGroup.rotation.y += (4 + state.ef * 2.5) * dt;
+      debrisGroup.rotation.y -= (6 + state.ef * 3) * dt;
+      state.tornadoAngle += (Math.sin(now * 0.0004) * 0.25) * dt;
+      const moveSpeed = 6 + state.ef * 2.0;
+      tornadoGroup.position.x += Math.sin(state.tornadoAngle) * moveSpeed * dt;
+      tornadoGroup.position.z -= Math.cos(state.tornadoAngle) * moveSpeed * dt;
+
+      if (tornadoGroup.position.distanceTo(carGroup.position) > 220) {
+        const toCar = Math.atan2(
+          carGroup.position.x - tornadoGroup.position.x,
+          carGroup.position.z - tornadoGroup.position.z
+        );
+        tornadoGroup.position.x += Math.sin(toCar) * 14 * dt;
+        tornadoGroup.position.z += Math.cos(toCar) * 14 * dt;
+      }
+    }
+
+    const dist = carGroup.position.distanceTo(tornadoGroup.position);
+    const windRadius = 35 + state.ef * 12;
+
+    if (windGain && soundEnabled) {
+      const proximity = state.ef >= 0 ? Math.max(0, 1 - dist / 160) : 0.05;
+      windGain.gain.value = 0.04 + proximity * (0.18 + state.ef * 0.05);
+    }
+
+    if (state.ef >= 0 && dist < windRadius && !state.destroyed) {
+      const intensity = (1 - dist / windRadius) * (state.ef + 1);
+      state.fogOpacity = Math.min(0.85, state.fogOpacity + 0.08 * dt);
+      if (Math.random() < 0.03 * intensity) {
+        state.mudOpacity = Math.min(0.95, state.mudOpacity + 0.25);
+        state.hp -= 1.5 * intensity;
+        playTone(95, 'sawtooth', 0.15, 0.2);
+      }
+      if (state.deployed && !state.flying) {
+        state.grip -= intensity * spec.gripResist * 11 * dt;
+        carGroup.rotation.z = Math.sin(now * 0.04) * 0.04 * intensity;
+        if (state.grip < 30 && now - state.alarmTimer > 700) {
+          state.alarmTimer = now;
+          playTone(920, 'square', 0.18, 0.18);
+          setRadio('PERINGATAN! Cengkeraman paku baja hampir lepas!');
+        }
+        if (state.grip <= 0) {
+          state.grip = 0; state.deployed = false; state.flying = true;
+          setRadio('PAKU BAJA TERLEPAS! KENDARAAN TERHISAP KE PUSARAN!');
+        }
+      } else {
+        if (intensity > 1.35 || dist < 16) {
+          state.flying = true;
+        } else {
+          const pullAngle = Math.atan2(
+            tornadoGroup.position.x - carGroup.position.x,
+            tornadoGroup.position.z - carGroup.position.z
+          );
+          carGroup.position.x += Math.sin(pullAngle) * intensity * 4 * dt;
+          carGroup.position.z += Math.cos(pullAngle) * intensity * 4 * dt;
+        }
+      }
+    } else if (!state.flying) {
+      state.grip = Math.min(100, state.grip + 10 * dt);
+      carGroup.rotation.z *= 0.85;
+    }
+
+    if (state.flying && !state.destroyed) {
+      state.flyVelY += 14 * dt;
+      carGroup.position.y += state.flyVelY * dt;
+      carGroup.position.x += (tornadoGroup.position.x - carGroup.position.x) * 3 * dt;
+      carGroup.position.z += (tornadoGroup.position.z - carGroup.position.z) * 3 * dt;
+      carGroup.rotation.x += 5 * dt;
+      carGroup.rotation.z += 6 * dt;
+      state.hp -= 38 * dt;
+      if (carGroup.position.y > 26 || state.hp <= 0) {
+        state.destroyed = true;
+        playTone(65, 'sawtooth', 0.9, 0.35);
+        document.getElementById('game-over').style.display = 'flex';
+      }
+    }
+
+    const hpPct = Math.max(0, (state.hp / state.maxHp) * 100);
+    document.getElementById('hp-bar').style.width = hpPct + '%';
+    document.getElementById('grip-bar').style.width = Math.max(0, state.grip) + '%';
+    document.getElementById('dist-text').textContent = state.ef >= 0 ? Math.round(dist) + ' m' : 'Aman';
+    document.getElementById('score-text').textContent = state.score;
+    document.getElementById('mud-layer').style.opacity = state.mudOpacity;
+    document.getElementById('fog-layer').style.opacity = state.fogOpacity;
+    document.getElementById('crack-layer').style.opacity = hpPct < 55 ? (1 - hpPct / 55) : 0;
+
+    if (state.camMode === 'third') {
+      const camOffset = new THREE.Vector3(0, 6.2, -14).applyAxisAngle(new THREE.Vector3(0, 1, 0), state.yaw);
+      camera.position.copy(carGroup.position).add(camOffset);
+      camera.lookAt(carGroup.position.x, carGroup.position.y + 2.2, carGroup.position.z + 8);
+    } else {
+      camera.position.copy(carGroup.position).add(new THREE.Vector3(0, 1.55, 0));
+      camera.rotation.set(carGroup.rotation.x, state.yaw + Math.PI + state.lookYaw, carGroup.rotation.z);
+      const shake = (state.ef >= 0 && dist < 24) ? (24 - dist) * 0.6 : 0;
+      const sx = (Math.random() - 0.5) * shake;
+      const sy = (Math.random() - 0.5) * shake;
+      document.getElementById('cockpit-overlay').style.transform = `translate(${sx}px, ${sy}px) rotate(${carGroup.rotation.z * 25}deg)`;
+    }
+
+    const relX = (tornadoGroup.position.x - carGroup.position.x) / 3.5;
+    const relZ = (tornadoGroup.position.z - carGroup.position.z) / 3.5;
+    const rDot = document.getElementById('radar-tornado');
+    rDot.style.display = state.ef >= 0 ? 'block' : 'none';
+    rDot.style.left = Math.max(10, Math.min(95, 52 + relX)) + 'px';
+    rDot.style.top = Math.max(10, Math.min(95, 52 - relZ)) + 'px';
+
+    renderer.render(scene, camera);
+  }
+  animate(performance.now());
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+</script>
+</body>
+</html>
